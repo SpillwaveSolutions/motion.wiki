@@ -1,6 +1,6 @@
 # Update user guide for current behaviour and publish to wiki
 
-`01KYQZ4963GCA86R8CP4P14DRV` · task/feature · **open**
+`01KYQZ4963GCA86R8CP4P14DRV` · task/feature · **done**
 
 User guide must describe labeled Save, create-edit-save-reload, dataset/SQL behaviour, and accurate known limitations.
 

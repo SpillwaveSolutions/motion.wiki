@@ -25,7 +25,7 @@ returns rows; two-table JOIN in a real note; missing source surfaces an error
 - [[Ticket-01KYQYYN3TA69K8848E483HC82]] Sidebar: sort by name or date — Default name is fine; date (mtime) helps "what did I touch last?". (open)
 - [[Ticket-01KYQYYN3TKW93D9SVW07VKFZY]] Search inside file contents (grep/glob UX) — Filename search already works. (open)
 - [[Ticket-01KYQZ491VF71K9KCDHAZYNE9S]] Write or update design docs for post-v0.1 dogfood work and publish to wiki — Refresh docs/designs/current_design_doc.md (and code walkthrough if needed) for Save label, new-note persistence, dataset/SQL install coverage, and synthesis as shipped. (open)
-- [[Ticket-01KYQZ4963GCA86R8CP4P14DRV]] Update user guide for current behaviour and publish to wiki — User guide must describe labeled Save, create-edit-save-reload, dataset/SQL behaviour, and accurate known limitations. (open)
+- [[Ticket-01KYQZ4963GCA86R8CP4P14DRV]] Update user guide for current behaviour and publish to wiki — User guide must describe labeled Save, create-edit-save-reload, dataset/SQL behaviour, and accurate known limitations. (done)
 - [[Ticket-01KYQZ49A7NWRQZK83658CT4QT]] Keep README feature list and known limitations current — README Features and Known limitations are the public feature list. (done)
 
-Progress: 4/12 done
+Progress: 5/12 done

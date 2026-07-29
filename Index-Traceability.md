@@ -8,7 +8,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### Update user guide for current behaviour and publish to wiki
-`01KYQZ4963GCA86R8CP4P14DRV` · status: todo
+`01KYQZ4963GCA86R8CP4P14DRV` · status: done
 - belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
 - produced-by: [[Plan-save-ux-and-next]]
 
