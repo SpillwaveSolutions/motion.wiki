@@ -13,7 +13,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### Write or update design docs for post-v0.1 dogfood work and publish to wiki
-`01KYQZ491VF71K9KCDHAZYNE9S` · status: todo
+`01KYQZ491VF71K9KCDHAZYNE9S` · status: done
 - belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
 - produced-by: [[Plan-save-ux-and-next]]
 

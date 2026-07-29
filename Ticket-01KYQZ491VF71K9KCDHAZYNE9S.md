@@ -1,6 +1,6 @@
 # Write or update design docs for post-v0.1 dogfood work and publish to wiki
 
-`01KYQZ491VF71K9KCDHAZYNE9S` · task/feature · **open**
+`01KYQZ491VF71K9KCDHAZYNE9S` · task/feature · **done**
 
 Refresh docs/designs/current_design_doc.md (and code walkthrough if needed) for Save label, new-note persistence, dataset/SQL install coverage, and synthesis as shipped.
 
