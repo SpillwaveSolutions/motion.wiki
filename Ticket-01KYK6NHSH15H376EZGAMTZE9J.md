@@ -1,6 +1,6 @@
 # B8: route the four enrichment modules through llmClient
 
-`01KYK6NHSH15H376EZGAMTZE9J` · subtask/feature · **open**
+`01KYK6NHSH15H376EZGAMTZE9J` · subtask/feature · **done**
 
 B8: route the four enrichment modules through llmClient
 

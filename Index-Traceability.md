@@ -2,6 +2,90 @@
 
 _The evidence chain: plan → item → ticket → code → release, forward and backward. Generated from `docs/.index/_graph.json`; do not edit._
 
+### Keep README feature list and known limitations current
+`01KYQZ49A7NWRQZK83658CT4QT` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Update user guide for current behaviour and publish to wiki
+`01KYQZ4963GCA86R8CP4P14DRV` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Write or update design docs for post-v0.1 dogfood work and publish to wiki
+`01KYQZ491VF71K9KCDHAZYNE9S` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Search inside file contents (grep/glob UX)
+`01KYQYYN3TKW93D9SVW07VKFZY` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Sidebar: sort by name or date
+`01KYQYYN3TA69K8848E483HC82` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Land Playwright coverage for dataset/SQL install
+`01KYQYYN3T8MXHSF7JS4MA57GJ` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### E2E: create a new note, edit, save, reload — content survives
+`01KYQYYN3T7R1V9546Q5NTJRZE` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Require branch protection on main for verify + rust checks
+`01KYQYYN3T731B57N8NXQ8C0FQ` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Sidebar: directory tree view alongside flat markdown list
+`01KYQYYN3T5W49QH05WCCYX7CE` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Make the Save control discoverable
+`01KYQYYN3T5RXZWBXWV9VNP3ZH` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Welcome / demo datasets resolve when the open folder is not Motion
+`01KYQYYN3T3VB8RCTMJJ13FK2H` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Agent-browser final pass in Definition of Done
+`01KYQYYN3T2SSGG33ESEWPXKH8` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- produced-by: [[Plan-save-ux-and-next]]
+
+### Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+`01KYQYYN3SBWDT25TC6H3G4EAA` · status: todo
+- contains: Agent-browser final pass in Definition of Done
+- contains: Welcome / demo datasets resolve when the open folder is not Motion
+- contains: Make the Save control discoverable
+- contains: Sidebar: directory tree view alongside flat markdown list
+- contains: Require branch protection on main for verify + rust checks
+- contains: E2E: create a new note, edit, save, reload — content survives
+- contains: Land Playwright coverage for dataset/SQL install
+- contains: Sidebar: sort by name or date
+- contains: Search inside file contents (grep/glob UX)
+- contains: Write or update design docs for post-v0.1 dogfood work and publish to wiki
+- contains: Update user guide for current behaviour and publish to wiki
+- contains: Keep README feature list and known limitations current
+- produced-by: [[Plan-save-ux-and-next]]
+
+### README and user guide claimed markdown tables, which are not supported
+`01KYQ9NBTQETCVSHC2X775CD14` · status: done
+- belongs-to: Phase 3: fix what the loop exposes
+
+### React flushSync error when opening a document containing block node views
+`01KYQ9NBNXCBFA30Z4HD0W7HGQ` · status: done
+- belongs-to: Phase 3: fix what the loop exposes
+
 ### Publish design doc, code walkthrough and user guide — resolve the three dangling wiki links
 `01KYNMZ132M2NE1EYPHG2DCCAW` · status: done
 - belongs-to: Validation loop: prove the UI works before the human launches it
@@ -23,7 +107,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - belongs-to: Validation loop: prove the UI works before the human launches it
 
 ### Demo Query block returns zero rows: case mismatch in the demo data JOIN
-`01KYK7WZRS65D7DPP0D1DT58Z7` · status: todo
+`01KYK7WZRS65D7DPP0D1DT58Z7` · status: done
 - belongs-to: Phase 0: console/network failure fixture with a measured baseline
 
 ### Dev server answered every missing file with 200 + index.html instead of 404
@@ -35,7 +119,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - belongs-to: Phase 0: console/network failure fixture with a measured baseline
 
 ### Phase 3: fix what the loop exposes
-`01KYK6NHSHZJNNCYMEW9ZG77NP` · status: todo
+`01KYK6NHSHZJNNCYMEW9ZG77NP` · status: done
 - belongs-to: Validation loop: prove the UI works before the human launches it
 - contains: B8: route the four enrichment modules through llmClient
 - contains: B4 and B7: block round-trip and multi-line serialization
@@ -45,52 +129,54 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - contains: B3: fix the broken desktop production build (dist has no index.html)
 - contains: Backfill tests on the untested security boundaries
 - contains: B9: contain the Mermaid parse-error graphic
+- contains: React flushSync error when opening a document containing block node views
+- contains: README and user guide claimed markdown tables, which are not supported
 - produced-by: [[Plan-validation-loop]]
 
 ### Phase 4: desktop confidence without a WebDriver
-`01KYK6NHSHZF8S0ZNGQ9ZAD05F` · status: todo
+`01KYK6NHSHZF8S0ZNGQ9ZAD05F` · status: done
 - belongs-to: Validation loop: prove the UI works before the human launches it
 - contains: Add bin/smoke-desktop.sh building and launching the packaged app
 - contains: Write the short release-only manual checklist
 - produced-by: [[Plan-validation-loop]]
 
 ### B9: contain the Mermaid parse-error graphic
-`01KYK6NHSHVZ2EZZH7NBRADW7E` · status: todo
+`01KYK6NHSHVZ2EZZH7NBRADW7E` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### Delete the stale root index.html and generate dev and prod shells from one template
-`01KYK6NHSHVJEFG9W6TZYWXNEF` · status: todo
+`01KYK6NHSHVJEFG9W6TZYWXNEF` · status: done
 - belongs-to: Phase 1: make web mode a real filesystem backend
 - produced-by: [[Plan-validation-loop]]
 
 ### Backfill tests on the untested security boundaries
-`01KYK6NHSHSASEERK1KJ7XVDPN` · status: todo
+`01KYK6NHSHSASEERK1KJ7XVDPN` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### B3: fix the broken desktop production build (dist has no index.html)
-`01KYK6NHSHRFPGDZXKE6EH4QRJ` · status: todo
+`01KYK6NHSHRFPGDZXKE6EH4QRJ` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### Write the short release-only manual checklist
-`01KYK6NHSHRFE2KXPBTV76JR02` · status: todo
+`01KYK6NHSHRFE2KXPBTV76JR02` · status: done
 - belongs-to: Phase 4: desktop confidence without a WebDriver
 - produced-by: [[Plan-validation-loop]]
 
 ### B13: save completion signal and file-load cancellation
-`01KYK6NHSHQZZQV7DJM5A64C6E` · status: todo
+`01KYK6NHSHQZZQV7DJM5A64C6E` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### B6: thread model through the run_llm_cli IPC signature
-`01KYK6NHSHKZ20DY8FBB5S1PP9` · status: todo
+`01KYK6NHSHKZ20DY8FBB5S1PP9` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### Add bin/smoke-desktop.sh building and launching the packaged app
-`01KYK6NHSHKXZNTXS3F3ANDYV9` · status: todo
+`01KYK6NHSHKXZNTXS3F3ANDYV9` · status: done
 - belongs-to: Phase 4: desktop confidence without a WebDriver
 - produced-by: [[Plan-validation-loop]]
 
@@ -100,17 +186,17 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### B5: welcome doc paths resolve in both modes
-`01KYK6NHSHD4NMT2QVMQD2HHBP` · status: todo
+`01KYK6NHSHD4NMT2QVMQD2HHBP` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
 ### Phase 2: E2E coverage of the journeys that have actually broken
-`01KYK6NHSHBJ0SV2MM8N3A0KJR` · status: todo
+`01KYK6NHSHBJ0SV2MM8N3A0KJR` · status: done
 - belongs-to: Validation loop: prove the UI works before the human launches it
 - produced-by: [[Plan-validation-loop]]
 
 ### B4 and B7: block round-trip and multi-line serialization
-`01KYK6NHSH9BTQ4BND9DZEFAY7` · status: todo
+`01KYK6NHSH9BTQ4BND9DZEFAY7` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
@@ -120,7 +206,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### Add resolveWorkspacePath so documents are portable between modes
-`01KYK6NHSH2RMTJQ3SR7MGW7Q8` · status: todo
+`01KYK6NHSH2RMTJQ3SR7MGW7Q8` · status: done
 - belongs-to: Phase 1: make web mode a real filesystem backend
 - produced-by: [[Plan-validation-loop]]
 
@@ -130,7 +216,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### B8: route the four enrichment modules through llmClient
-`01KYK6NHSH15H376EZGAMTZE9J` · status: todo
+`01KYK6NHSH15H376EZGAMTZE9J` · status: done
 - belongs-to: Phase 3: fix what the loop exposes
 - produced-by: [[Plan-validation-loop]]
 
@@ -153,7 +239,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### Phase 0.5: accessibility pass so role-based locators are possible
-`01KYK6NHSGPYHDTHG3T7Y80MAR` · status: todo
+`01KYK6NHSGPYHDTHG3T7Y80MAR` · status: done
 - belongs-to: Validation loop: prove the UI works before the human launches it
 - produced-by: [[Plan-validation-loop]]
 
@@ -240,7 +326,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### Validation loop: prove the UI works before the human launches it
-`01KYK6NHSFJNG9XV6D8K5SHWCV` · status: todo
+`01KYK6NHSFJNG9XV6D8K5SHWCV` · status: done
 - contains: Phase 0: console/network failure fixture with a measured baseline
 - contains: Phase 0: add test/verify scripts and the Playwright harness
 - contains: Phase 0: self-host fonts so the network gate is not flaky
@@ -275,7 +361,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-validation-loop]]
 
 ### Mermaid's internal parse-error UI ('bomb' error graphic) injects into document.body instead of staying inside the failing block's container
-`01KYJXSYEZ97M9638S91GYZWV0` · status: todo
+`01KYJXSYEZ97M9638S91GYZWV0` · status: done
 - belongs-to: Real diagram generation, and scope a real ImageGen backend
 
 ### sanitizeSvg strips Mermaid's HTML-based node labels (foreignObject), leaving diagrams with empty shapes and no text
@@ -283,21 +369,21 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - belongs-to: Real diagram generation, and scope a real ImageGen backend
 
 ### TopicRefiner/ContentInjector/TOCGenerator/SkillGenerator need llmClient.ts routing before UI wiring
-`01KYJW5XJ5HTG7ESZ7DDDS8W0C` · status: todo
+`01KYJW5XJ5HTG7ESZ7DDDS8W0C` · status: done
 
 ### Manually verify mode-desync fix in browser (agent-browser)
 `01KYJQ3WF4XJ4D1G7T9WQ3V0TV` · status: done
 
 ### Workspace-level topic clustering + auto TOC/SKILL generation
-`01KYFZ8RGR06XBSG9CH4TEWYJY` · status: todo
+`01KYFZ8RGR06XBSG9CH4TEWYJY` · status: done
 
 ### Per-note "AI Refine"/"Generate Summary" toolbar action backed by ContentInjector
-`01KYFZ6RBJZNYDT9AK2V0RA11T` · status: todo
+`01KYFZ6RBJZNYDT9AK2V0RA11T` · status: done
 - belongs-to: Wire the per-note enrichment action into the UI
 - produced-by: [[Plan-motion-next-phase]]
 
 ### Wire the per-note enrichment action into the UI
-`01KYFZ6RBJV920SFW0MAN9MX9J` · status: todo
+`01KYFZ6RBJV920SFW0MAN9MX9J` · status: done
 - belongs-to: Motion next development phase
 - contains: Per-note "AI Refine"/"Generate Summary" toolbar action backed by ContentInjector
 - produced-by: [[Plan-motion-next-phase]]
@@ -367,7 +453,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-motion-next-phase]]
 
 ### Motion next development phase
-`01KYFZ6RBHABFSC9K9NJ90168Q` · status: todo
+`01KYFZ6RBHABFSC9K9NJ90168Q` · status: done
 - contains: Give editor extensions a creation UX
 - contains: Fix editor mode-desync between WYSIWYG, Markdown, and Split views
 - contains: Verify and fix the claude CLI system-prompt contract in cliWrappers
