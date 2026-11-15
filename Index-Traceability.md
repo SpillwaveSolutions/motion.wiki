@@ -2,6 +2,566 @@
 
 _The evidence chain: plan → item → ticket → code → release, forward and backward. Generated from `docs/.index/_graph.json`; do not edit._
 
+### Search notes uses old text after another program edits a note
+`01M7G7N6YAP1RX5K53YZF5WA72` · status: todo
+
+### Open note deleted or renamed by another program is written back on the next save
+`01M7G7N6W5H69DQWAGT72YKSRG` · status: todo
+
+### Stream workspace changes from the dev server on GET /api/fs/events
+`01M7G62324XZJ1J3NRZS7RQR4V` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Update the user guide, README, design doc, and wiki
+`01M7G62324V378E3WD04P9R60H` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Re-list the sidebar files when the workspace changes
+`01M7G62324JEE4YPVSFMSY84P1` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Add the shared watch filter to fsCore.ts and fs_core.rs, with contract cases
+`01M7G62324CPMT49A3TK5FHAT3` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Watch the workspace in the Tauri app and emit motion://fs-changed
+`01M7G62324ATG0NMRRGGCQSY6F` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Release v0.6.11
+`01M7G62324ASWXPNMA4D2YQGJN` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/82
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Unit, Rust, and Playwright tests for the workspace watch
+`01M7G6232437NHRFH5M392PDN9` · status: done
+- belongs-to: Refresh the file list when the workspace folder changes
+- lands-in: pr/81
+- targets: release/v0.6.11
+- produced-by: [[Plan-workspace-watch]]
+
+### Refresh the file list when the workspace folder changes
+`01M7G62323WBZ2GKE42W294Q7W` · status: done
+- lands-in: pr/81
+- contains: Unit, Rust, and Playwright tests for the workspace watch
+- contains: Release v0.6.11
+- contains: Watch the workspace in the Tauri app and emit motion://fs-changed
+- contains: Add the shared watch filter to fsCore.ts and fs_core.rs, with contract cases
+- contains: Re-list the sidebar files when the workspace changes
+- contains: Update the user guide, README, design doc, and wiki
+- contains: Stream workspace changes from the dev server on GET /api/fs/events
+- produced-by: [[Plan-workspace-watch]]
+
+### chore(release): v0.6.10 changelog, version bump, roadmap snapshot
+`01M75ZNV600AK4RYDAF2STQFVS` · status: done
+- lands-in: pr/78
+- targets: release/v0.6.10
+
+### fix: a save still changes italic inside a word, adjacent lists, and empty list items
+`01M74H3ZDA95Y2VHVB95EJWWV1` · status: todo
+
+### fix: a new note made while a folder loads disappears from the tree
+`01M74F6TER7HQJF7MAJWEMXHFJ` · status: done
+- lands-in: pr/77
+- targets: release/v0.6.10
+
+### fix: a save drops task list checkboxes
+`01M74DWNZTZX9SX23VCBYMCZ46` · status: todo
+
+### chore(release): v0.6.9 changelog, version bump, roadmap snapshot
+`01M6PYPDCFR8Y51B8R1J63G11T` · status: done
+- lands-in: pr/75
+- targets: release/v0.6.9
+
+### fix: a save rewrites list markers and escapes numbered headings
+`01M6PVQSBR7GWZFK3W03NARBZZ` · status: done
+- lands-in: pr/77
+- targets: release/v0.6.10
+
+### fix: show markdown images and keep image links on save
+`01M6PVQSA2JVBR4KMNBPJ6CCNJ` · status: done
+- lands-in: pr/74
+- targets: release/v0.6.9
+
+### chore(release): v0.6.8 changelog, version bump, roadmap snapshot
+`01M62CH1ZEE0CBS8HJJVPZMJD6` · status: done
+- lands-in: pr/71
+- targets: release/v0.6.8
+
+### Editor: keep YAML front matter when a note is edited and saved
+`01M625WSXBR94NM1H27PERXTA3` · status: done
+- targets: release/v0.6.8
+
+### Export: add space around headings, paragraphs, and tables in Word and PDF
+`01M625NN8HB9SEM5SKWWY8NXVV` · status: done
+- targets: release/v0.6.8
+
+### Export: drop YAML front matter from PDF, Word, and the preview
+`01M625NN6RWHPR0HHR60BK6E7T` · status: done
+- targets: release/v0.6.8
+
+### chore(release): v0.6.7 changelog, version bump, roadmap snapshot
+`01M61ZMBTJ98N776ZAKWG0GGXF` · status: done
+- lands-in: pr/68
+- targets: release/v0.6.7
+
+### Wiki publish: no script applies publish-manifest.json to the wiki
+`01M5JKV9HQZ7X83CD6X1SMP6VV` · status: todo
+
+### E2E: new-note and dataset journeys fail at random under load
+`01M5JKR1P3V9VD5TGSFYFXCV6D` · status: todo
+
+### bun tauri build fails at the DMG step (bundle_dmg.sh)
+`01M5JJZRM87A0Y5YFFHE8WF2GR` · status: todo
+
+### Add the five table color fields to ExportTheme and both builtins
+`01M5JJZFC1Y253JZSTV70R3S3P` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Unit and Playwright tests for themed tables
+`01M5JJZFC1QWPY3EV9WCNZVC01` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Update the user guide, README, design doc, changelog, and wiki
+`01M5JJZFC1MD61SVP5QBX9Q9JR` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Use the table fields in the Word export and the HTML preview
+`01M5JJZFC1GTE6MWBQE89529RQ` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Clean up the v0.6.6 branches and file the DMG build failure
+`01M5JJZFC1B9P22KTJF6JS378H` · status: in_progress
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Add a Tables group to the Themes dialog with a wireframe
+`01M5JJZFC14JQC2NNTQKG2B4GV` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Draw PDF tables with borders, a header row, stripes, wrapping, and a repeated header
+`01M5JJZFC136XTFWX2GB74JF2W` · status: done
+- belongs-to: Themed tables in PDF export
+- targets: release/v0.6.7
+- produced-by: [[Plan-pdf-tables]]
+
+### Themed tables in PDF export
+`01M5JJZFC11HAXZHJJ6N10S79G` · status: todo
+- lands-in: pr/67
+- contains: Draw PDF tables with borders, a header row, stripes, wrapping, and a repeated header
+- contains: Add a Tables group to the Themes dialog with a wireframe
+- contains: Clean up the v0.6.6 branches and file the DMG build failure
+- contains: Use the table fields in the Word export and the HTML preview
+- contains: Update the user guide, README, design doc, changelog, and wiki
+- contains: Unit and Playwright tests for themed tables
+- contains: Add the five table color fields to ExportTheme and both builtins
+- produced-by: [[Plan-pdf-tables]]
+
+### chore(release): v0.6.6 changelog, version bump, roadmap snapshot
+`01M5J4C2142M28BJZPBSWJ4Y04` · status: done
+- lands-in: pr/66
+- targets: release/v0.6.6
+
+### Stop the UI Guard from treating test files as UI source
+`01M5GTCRJQPGX82TS89Y93732Z` · status: done
+
+### Restore the LLM spy after each workspace synthesis test
+`01M5GRYQY7ZAK975G44M0G6T6N` · status: done
+
+### Add tests for ImageGen generation and inline storage
+`01M5GQYSTS6MXM432NYSV6JY5G` · status: todo
+
+### Decide where publish tokens are stored
+`01M5GQ20K7RQ0WTFF1973915BP` · status: todo
+
+### Fix the 9 docs-versus-code differences in REQ Appendix F
+`01M5GQ20H070MJFSM16QNX12TY` · status: todo
+
+### Add a LICENSE file to the repository
+`01M5GQ20EM4T0BSWW130VZJVCV` · status: done
+
+### Export images to PDF and Word instead of the alt text only
+`01M5GQ20CANKH5P50X4QC523WM` · status: todo
+
+### Add tests for the 9 MUST scenarios with no coverage
+`01M5GQ20A1NSA2XAG232KJVGHK` · status: todo
+
+### Round-trip custom themes and exportThemeId through the Rust settings commands
+`01M5GQ207P956J179YGENY9ERT` · status: todo
+- targets: release/v0.6.6
+
+### ArcKit baseline: stakeholders, requirements, journeys, and scenarios
+`01M5FT7DV6ZMNBXWA883G6CDC8` · status: todo
+
+### Dev: Tauri MCP bridge for agent-driven desktop testing
+`01M5FSD7V43Q89K2GM50EMJ6EC` · status: todo
+- targets: release/v0.6.6
+
+### E2E: markdown pane edits do not reach the editor on main
+`01M5FSD7RV6MJ0JZVAT5F3VW3H` · status: todo
+- targets: release/v0.6.6
+
+### Rust settings test: themes array round-trips through apply_settings_partial
+`01M5FSD7PJCJXQ9VE693ACM4B2` · status: todo
+- belongs-to: Reload a note and export themed PDF and Word
+- targets: release/v0.6.6
+
+### PDF export: draw table borders and a header row style
+`01M5FSD7MA4Z0KY4ZRWRV0XJZ3` · status: done
+- belongs-to: Reload a note and export themed PDF and Word
+- lands-in: pr/67
+- targets: release/v0.6.7
+
+### PDF export: add space between the title rule and the first paragraph
+`01M5FSD7J51R65WWC8VF85M0W2` · status: done
+- belongs-to: Reload a note and export themed PDF and Word
+- targets: release/v0.6.6
+
+### PDF export: keep bold, italic, and inline code
+`01M5FSD7FX4ZP6BR5YQT8KHDAD` · status: todo
+- belongs-to: Reload a note and export themed PDF and Word
+- targets: release/v0.6.6
+
+### Word export: keep line breaks in code blocks
+`01M5FSD7DGETDXNZ9DBQCSTM0T` · status: todo
+- belongs-to: Reload a note and export themed PDF and Word
+- targets: release/v0.6.6
+
+### Reload a note and export themed PDF and Word
+`01M5FP83K2ZA8P1FJ9AF3EK5Y8` · status: done
+- lands-in: pr/63
+- targets: release/v0.6.6
+- contains: Word export: keep line breaks in code blocks
+- contains: PDF export: keep bold, italic, and inline code
+- contains: PDF export: add space between the title rule and the first paragraph
+- contains: PDF export: draw table borders and a header row style
+- contains: Rust settings test: themes array round-trips through apply_settings_partial
+
+### Open on-disk markdown links in the editor
+`01M3M9CAJ08DJKX7T6E0EE8SP3` · status: done
+- lands-in: pr/62
+- targets: release/v0.6.7
+
+### chore(release): v0.6.5 changelog, version bump, roadmap snapshot
+`01M25RY5AM6ZWRGEAJP34X06WN` · status: done
+- lands-in: pr/61
+- targets: release/v0.6.5
+
+### Keep the format toolbar fixed while the note scrolls
+`01M23KYWDKJPH89J1M3TSRM0DB` · status: done
+- lands-in: pr/60
+- targets: release/v0.6.5
+
+### Grant the window capability the overlay title bar needs for dragging
+`01M1QN6CE0P31CYJZFG7K9D3K7` · status: done
+- targets: release/v0.6.5
+
+### chore(release): v0.6.4 changelog, version bump, roadmap snapshot
+`01M1PMS8ZBVHA4KDG1W0AX5CHM` · status: done
+- lands-in: pr/58
+- targets: release/v0.6.4
+
+### Show the zoom level briefly
+`01M1MVB300WYDPA67T9FNDM51R` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Let the panes grow and be resized
+`01M1MVB300WHXWP5177D3BNDB2` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Scale content without scaling chrome
+`01M1MVB300TGVNPJBG8GJ6KG1T` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Mac dogfood the header drag
+`01M1MVB300KXXJPZ2XACH7A64K` · status: blocked
+- belongs-to: Make the header drag the window
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Make the header drag the window
+`01M1MVB300EAR8PX5HKEACTKP1` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- contains: Mac dogfood the header drag
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Replace header action labels with standard icons
+`01M1MVB3005Z8WSN5R6KEW5BNN` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+`01M1MVB2ZZGP7FHW2TX6CNA6BE` · status: done
+- lands-in: pr/56
+- lands-in: pr/57
+- contains: Replace SKILL.md with a generated folder README
+- contains: Replace header action labels with standard icons
+- contains: Make the header drag the window
+- contains: Scale content without scaling chrome
+- contains: Let the panes grow and be resized
+- contains: Show the zoom level briefly
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Replace SKILL.md with a generated folder README
+`01M1MVB2ZZFQX90WHGB0CA99RW` · status: done
+- belongs-to: Editor surface, zoom scope, resizable layout, icon toolbar, and window drag
+- lands-in: pr/57
+- targets: release/v0.6.4
+- produced-by: [[Plan-editor-surface-zoom-layout-icons]]
+
+### Cut v0.6.3 release
+`01M1M5KV1YAD0BFFFF9QD02DJJ` · status: done
+- lands-in: pr/55
+- targets: release/v0.6.3
+
+### Restore dragging the desktop window from the header
+`01M1M3BXAWMB787A29JGMVDWGP` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/54
+- targets: release/v0.6.3
+
+### Rename a note from the file tree
+`01M1M3BM12AD4ZEK9TBK2MQV2Z` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/54
+- targets: release/v0.6.3
+
+### Zoom with Cmd-plus and Cmd-minus, remembered in settings
+`01M1M3BKZKAGX5KS4RTXBP5G5A` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/54
+- targets: release/v0.6.3
+
+### Restore dragging the desktop window from the header
+`01M1M3BKY2BGRF8TKXRPV1GB93` · status: cancelled
+- belongs-to: item/01KYQYYN3SBWDT25TC6H4EAA
+- targets: release/v0.6.3
+
+### Cut v0.6.2 release
+`01M1M1F33TZPTS93ABPVACF7BY` · status: done
+- lands-in: pr/53
+- targets: release/v0.6.2
+
+### Copy All writes markdown and rich text so paste follows the destination
+`01M1HYST3AR3HYSFABKN6C0V8B` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/52
+- targets: release/v0.6.2
+
+### Cut v0.6.1 release
+`01M1FVGZH0V9MR9GVHDF99VXED` · status: done
+- lands-in: pr/51
+- targets: release/v0.6.1
+
+### Syntax highlighting in Markdown and Split source
+`01M1FRJ0NDQB3PG4107FR537KK` · status: done
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/49
+- targets: release/v0.6.1
+
+### Dev-server publish handlers have no test of their own
+`01M1ABZH2F573CM32N93NDMAGB` · status: todo
+- belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+
+### Ask AI does not say when a reply was cut off at max_tokens
+`01M1ABZH14RJDDJ7M7HT3TZKYW` · status: todo
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.1
+
+### Autosave races page teardown, so a write aborts and the E2E gate trips
+`01M1ABYDSANE2N1W2HDTF350EV` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/49
+- targets: release/v0.6.1
+
+### Cut v0.6.0 release
+`01M1A5MN90SK807JPBFKZCA5YW` · status: done
+- lands-in: pr/47
+- targets: release/v0.6.0
+
+### DocCommands batch should resolve against the original document
+`01M19Z6Z6X06VRZM95741Y2748` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/48
+- targets: release/v0.6.0
+
+### Insert Table nests when the caret is already in a table
+`01M19Z6Z5DJ54227R1WYVVX2GF` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/48
+- targets: release/v0.6.0
+
+### Bun sidecar so packaged Tauri streams Ask AI
+`01M19Z6Z3XQZ03EYNXKKBG5WK7` · status: todo
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.0
+
+### buildAiContext, canned prompts, session log, unwrap reply
+`01M18R79ZMSX2XFW3N4RG4X4DP` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### AI editor: selection, /ai, preview
+`01M18R79ZMN53CMV76JFHKVEFN` · status: todo
+- lands-in: pr/43
+- contains: DocCommands registry and tool-use loop
+- contains: Dictation last
+- contains: Wireframes for Ask AI bubble and pending preview
+- contains: Selection bubble, /ai, preview panel on the CLI transport
+- contains: Route Refine through the same pipeline
+- contains: Tiptap tables + markdown round-trip
+- contains: Shared TS AI service: stream, per-doc session, prompt cache
+- contains: buildAiContext, canned prompts, session log, unwrap reply
+- contains: Bun sidecar so packaged Tauri streams Ask AI
+- contains: Insert Table nests when the caret is already in a table
+- contains: DocCommands batch should resolve against the original document
+- contains: Autosave races page teardown, so a write aborts and the E2E gate trips
+- contains: Ask AI does not say when a reply was cut off at max_tokens
+- produced-by: [[Plan-ai-editor]]
+
+### Shared TS AI service: stream, per-doc session, prompt cache
+`01M18R79ZMKBXK2PGWR6911MJQ` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/44
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Tiptap tables + markdown round-trip
+`01M18R79ZMK0DX0PE2DPWMZ60D` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/45
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Route Refine through the same pipeline
+`01M18R79ZMGXNJ9D8JJ5P4W96J` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Selection bubble, /ai, preview panel on the CLI transport
+`01M18R79ZMERNNHSH0KYY819SN` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/43
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Wireframes for Ask AI bubble and pending preview
+`01M18R79ZMD6BCM0CQGSSAEM05` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Dictation last
+`01M18R79ZM90HJ0MBG3CX6VW7E` · status: todo
+- belongs-to: AI editor: selection, /ai, preview
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### DocCommands registry and tool-use loop
+`01M18R79ZM3BMYZ56C7P874YN1` · status: done
+- belongs-to: AI editor: selection, /ai, preview
+- lands-in: pr/46
+- targets: release/v0.6.0
+- produced-by: [[Plan-ai-editor]]
+
+### Mac dogfood: unsigned .app, Finder Open With, overlay padding
+`01M18Q560MPAYQJTA0W6F4DAW3` · status: todo
+- targets: release/v0.6.0
+
+### E2E still queries role=option after sidebar became a tree
+`01M18NBZ8T4G92HM091NQ1Z4B5` · status: done
+- targets: release/v0.6.0
+
+### Behave like a native Mac app
+`01M18MN19CSQ7PS762F7TWEXJC` · status: done
+- lands-in: pr/42
+- contains: Publish the current note to a Notion page
+- contains: Native chrome: overlay title bar, menus, system appearance
+- contains: Packaging polish: product name, identifier, metadata, window, last workspace
+- contains: Finder Open With: associations, RunEvent::Opened, pending-open, parent-dir workspace
+- contains: Publish the current note to a GitHub Gist
+- contains: Fix stale README, changelog, and user-guide product claims
+- produced-by: [[Plan-native-mac-app]]
+
+### Fix stale README, changelog, and user-guide product claims
+`01M18MN19CBNRDAYCJ0RTMWJV4` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
+### Publish the current note to a GitHub Gist
+`01M18MN19CBF3A5JXZHVANGT5Y` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
+### Finder Open With: associations, RunEvent::Opened, pending-open, parent-dir workspace
+`01M18MN19CA20B51FR0ND643M4` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
+### Packaging polish: product name, identifier, metadata, window, last workspace
+`01M18MN19C8FQKQ9NVNT4162CX` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
+### Native chrome: overlay title bar, menus, system appearance
+`01M18MN19C0WR6KZ3X63M1CX2R` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
+### Publish the current note to a Notion page
+`01M18MN19C0DPY7PXRGDRX6Y6G` · status: done
+- belongs-to: Behave like a native Mac app
+- targets: release/v0.6.0
+- produced-by: [[Plan-native-mac-app]]
+
 ### Keep README feature list and known limitations current
 `01KYQZ49A7NWRQZK83658CT4QT` · status: done
 - belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
@@ -43,7 +603,7 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### Sidebar: directory tree view alongside flat markdown list
-`01KYQYYN3T5W49QH05WCCYX7CE` · status: todo
+`01KYQYYN3T5W49QH05WCCYX7CE` · status: done
 - belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
 - produced-by: [[Plan-save-ux-and-next]]
 
@@ -53,8 +613,9 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### Welcome / demo datasets resolve when the open folder is not Motion
-`01KYQYYN3T3VB8RCTMJJ13FK2H` · status: todo
+`01KYQYYN3T3VB8RCTMJJ13FK2H` · status: done
 - belongs-to: Save discoverability, new-note persistence E2E, and post-v0.1 follow-ups
+- lands-in: pr/50
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### Agent-browser final pass in Definition of Done
@@ -76,6 +637,12 @@ _The evidence chain: plan → item → ticket → code → release, forward and 
 - contains: Write or update design docs for post-v0.1 dogfood work and publish to wiki
 - contains: Update user guide for current behaviour and publish to wiki
 - contains: Keep README feature list and known limitations current
+- contains: Dev-server publish handlers have no test of their own
+- contains: Syntax highlighting in Markdown and Split source
+- contains: Copy All writes markdown and rich text so paste follows the destination
+- contains: Zoom with Cmd-plus and Cmd-minus, remembered in settings
+- contains: Rename a note from the file tree
+- contains: Restore dragging the desktop window from the header
 - produced-by: [[Plan-save-ux-and-next]]
 
 ### README and user guide claimed markdown tables, which are not supported

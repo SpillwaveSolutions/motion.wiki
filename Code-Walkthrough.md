@@ -41,12 +41,13 @@ filesystem cores to behave identically.
 | `src/main.tsx` | Browser entrypoint; React root; the `data-app-ready` flag | The single root of the client import graph the guard walks |
 | `src/App.tsx` | Shell: header, search, file list, view-mode toggle | Owns `workspacePath` / `files` / `currentFilePath` state |
 | `src/components/Editor/` | Tiptap editor, toolbar, slash menu, block insertion | The primary user surface |
-| `src/components/Editor/extensions/` | Five custom Tiptap `Node`s + `blockAttrs.ts` | Each block is a `<pre data-type="…">` on disk |
+| `src/components/Editor/extensions/` | Five custom Tiptap `Node`s + `blockAttrs.ts` + `tableKit.ts` | Each block is a `<pre data-type="…">` on disk; tables are GFM pipes |
 | `src/lib/storage/index.ts` | `StorageProvider`, `TauriStorage`, `HttpStorage`, `isTauri()` | The runtime fork, chosen once at module load |
 | `src/lib/fsCore.ts` | Browser-mode filesystem core (jail, resolve, list, read, write) | Runs **in the Bun dev-server process**, never in the bundle |
 | `src-tauri/src/fs_core.rs` | The same core in Rust | Runs in the desktop app's Rust process |
 | `src-tauri/src/lib.rs` | `#[tauri::command]` wrappers + `WorkspaceState` | Thin: state lookup, then delegate to `fs_core` |
 | `src/lib/{llmClient,imageClient}.ts` | Browser-safe entry points that fork on `isTauri()` | The only sanctioned way UI code reaches a CLI |
+| `src/lib/ai/` | Ask AI pipeline: context, session, SSE client, DocCommands registry | `commands.ts` is browser-safe; `service.ts` is server-only |
 | `src/lib/{cliWrappers,imageGen}.ts` | `Bun.spawn` CLI wrappers | Server/desktop-side only; must stay unreachable from `main.tsx` |
 | `src/lib/data/{duckdb,sqlSafety}.ts` | DuckDB-WASM lifecycle + SQL validation | Document-supplied SQL is untrusted input |
 | `src/server.ts` | The Bun dev server: build, watch, HTML, `/api/*` | Also the browser's filesystem backend |

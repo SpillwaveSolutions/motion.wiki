@@ -40,7 +40,9 @@ immediately after exposed product and process gaps; plan
 | Gap | Notes |
 |---|---|
 | Welcome demo datasets outside Motion workspace | Welcome HTML hardcodes `sample-data.csv` / `sample-events.jsonl`. Works when those files are in the open folder (`public/demo` or E2E seed); fails in Tauri when the folder is an unrelated project. |
-| Sidebar tree, sort by date, in-file search | Flat markdown list + filename search only. |
+| Sidebar tree, sort by date, in-file search | **Tree + content search shipped.** Sort-by-date is still open. |
+| Finder Open With / Share / native chrome | **Shipped in v0.6.0 work** (`docs/plans/2026-08-30-native-mac-app.md`). |
+| Ask AI (selection, `/ai`, preview) | **P1 + streaming + tables + DocCommands shipped** (`docs/plans/2026-08-30-ai-editor.md`). Dictation remains P3. |
 | Agent-browser final pass in DoD | Optional dogfood; Playwright remains the CI gate. |
 | Branch protection on `main` | CI exists; GitHub does not yet require `verify` / `rust` checks. |
 | Full line-number re-audit of §7–§27 | This amendment corrects product status; a full line re-citation is deferred. |
@@ -60,19 +62,45 @@ unit → E2E).
 
 ## 0.4 Main user workflows (current)
 
-1. **Open a folder** — desktop native picker, or browser `MOTION_WORKSPACE`.
-2. **Open / search notes** — flat recursive `.md` list; filter by filename.
+1. **Open a folder** — desktop native picker, Finder Open With (parent dir of
+   the file), last-workspace restore on desktop, or browser `MOTION_WORKSPACE`
+   / `?open=`.
+2. **Open / search notes** — collapsible directory tree; filter by filename or
+   file contents (⌘K).
 3. **Edit** — WYSIWYG / Markdown / Split; edits carry across modes.
-4. **Save** — labeled **Save** toolbar control or ⌘S / Ctrl+S; status
+4. **Save** — labeled **Save** header control or ⌘S / Ctrl+S; status
    Saving… / Saved / Save failed. Welcome content with no `filePath` cannot save.
-5. **New Note** — writes `untitled-<timestamp>.md` with stub content, selects it;
-   further edits require Save.
+5. **New Note / New Folder** — tree-aware; note or README lands in the parent
+   of the selected file (or workspace root).
 6. **Blocks** — toolbar or `/` menu: Mermaid, Dataset, Query, Image gen, Diagram gen.
    Round-trip through save/reload as real blocks when serialization is intact.
 7. **Dataset → Query** — register CSV/JSON/JSONL in the workspace, `SELECT` via DuckDB-WASM.
-8. **AI Refine** — per-document refine via `ContentInjector` + `llmClient`.
+8. **Ask AI** — selection bubble, `/ai`, or toolbar Refine. One pipeline
+   (`src/lib/ai`). Browser/`bun tauri dev` streams `POST /api/ai/stream`
+   (Anthropic SDK when `ANTHROPIC_API_KEY` is set, else `claude` CLI; prompt
+   cache on system + packed context; DocCommands as SDK tools / `doccommands`
+   fence). Packaged Tauri one-shots `run_llm_cli` until the sidecar. Preview
+   before commit: markdown blob (Replace / Insert below) or a Proposed edits
+   list (Apply N edits). Refine is document-scoped (no Insert below).
+   `ContentInjector.generateSummary` still backs Synthesize.
 9. **Synthesize** — workspace-level topic clustering; writes `TOC.md` and `SKILL.md`
    (cap 40 notes; excludes its own outputs from the next run).
+10. **Share** — current buffer to a GitHub Gist or Notion page. Tokens in
+    localStorage. Tauri command vs `POST /api/publish/*` (HTTP 200 envelope).
+11. **Reload / export** — Reload re-reads the open file (confirms when dirty).
+    Export PDF and Export Word render the live markdown with a theme (Ice
+    Snowstorm or Clay, plus custom themes in settings). The dialog iframe is
+    the preview; `exportPdf` / `exportDocx` build the download from the same
+    block list. Desktop settings pass `exportThemeId` and `themes` through
+    `get_settings` / `set_settings`. Rust stores `themes` as opaque JSON, so
+    `sanitizeTheme` in `src/lib/themes.ts` is the one schema. Tables use five
+    theme colors: `tableHeaderBg`, `tableHeaderText`, `tableRowBg`,
+    `tableRowAltBg`, and `tableBorder`. A theme with no table keys gets its
+    pre-0.6.7 look (header `codeBg` and `heading`, rows `page`, no stripes,
+    border `muted`). A bad hex in one table key falls back to the default
+    table color. The
+    PDF grid is hand-drawn with jsPDF (`drawTable` in `exportPdf.ts`) and
+    repeats the header row after a page break.
 
 ---
 
@@ -129,7 +157,7 @@ CLI that lives alongside the app but is not part of it), the generated
 | **Atom node** | A Tiptap node with no editable child content. All five block extensions are atoms. |
 | **E2E** | End-to-end tests — Playwright specs driving a real browser against the real dev server. |
 | **DuckDB-WASM** | An analytical SQL engine compiled to WebAssembly, running in a Web Worker inside the page. |
-| **Enrichment modules** | `ContentInjector`, `TopicRefiner`, `TOCGenerator`, `SkillGenerator` — routed through `llmClient`; UI: AI Refine + **Synthesize** (§0.1, was §11.7 dead code). |
+| **Enrichment modules** | `ContentInjector`, `TopicRefiner`, `TOCGenerator`, `ReadmeGenerator` — routed through `llmClient`; UI: AI Refine + **Synthesize** writes `TOC.md` + folder `README.md` (§0.1, was §11.7 dead code). |
 | **Workspace synthesis** | `src/lib/workspaceSynthesis.ts` — summarize notes, cluster topics, write `TOC.md` / `SKILL.md`. |
 | **ULID** | Universally Unique Lexicographically Sortable Identifier — the work-item IDs in `docs/roadmap.md`. |
 
@@ -212,7 +240,8 @@ See also the amended list in **§0.4**. Summary:
 6. **Query local data.** Dataset registers a workspace CSV/JSON/JSONL file;
    Query runs `SELECT` via DuckDB-WASM.
 7. **Generate.** AI Image (`imagen` CLI); AI Diagram (`claude` CLI, Mermaid-validated).
-8. **AI Refine** — refine the current document via ContentInjector.
+8. **Ask AI** — selection bubble, `/ai`, or Refine; preview before commit via
+   `src/lib/ai` + `llmClient`. Refine no longer calls `ContentInjector.refineChunk`.
 9. **Synthesize** — workspace-level TOC.md + SKILL.md generation.
 
 ## 2.3 Major system components
@@ -554,7 +583,8 @@ command fails with that message.
 flowchart TB
     A["User edits in the WYSIWYG pane"] --> B["Tiptap onUpdate fires<br/>Editor/index.tsx 204–207"]
     B --> C["turndown.turndown(editor.getHTML())"]
-    C --> D["rawMarkdown state"]
+    C --> FM["joinFrontmatter(frontmatterRef, body)<br/>lib/frontmatter.ts"]
+    FM --> D["rawMarkdown state"]
     D --> E{"Save button or Cmd/Ctrl+S"}
     E --> F["handleSave()<br/>Editor/index.tsx 220–230"]
     F --> G["storage.writeFile(filePath, rawMarkdown)"]
@@ -568,6 +598,74 @@ flowchart TB
     M -->|"inside"| N[("bytes written to disk")]
     M -->|"outside"| O["FsError denied → HTTP 403 or Err(String) → alert()"]
 ```
+
+**Front matter.** On load, `splitFrontmatter` takes the YAML block off the top of the
+file and stores it in `frontmatterRef`. Tiptap gets the body only. Every
+doc-to-markdown step joins the block back on, so `rawMarkdown`, the save, the
+Markdown view, and the export always have the whole document. Leaving the
+Markdown view splits the text again, so a front matter change made there is kept.
+
+**Markdown format.** `createTurndown` in `markdown.ts` overrides four turndown
+defaults so that a save keeps the markdown people write. The `listItem` rule
+writes `- ` and `1. ` (with the `start` offset) and indents the item's later
+lines by the marker width. The `listParagraph` rule makes the `<p>` that Tiptap
+puts in every list item tight when the item has only one paragraph, so items
+have no blank line between them. The `heading` rule drops the `1\.` and `\-`
+escapes that turndown adds at the start of any text, because an ATX heading
+cannot become a list. A paragraph keeps those escapes. The `escape` override
+drops `\_` between two letters or digits, because CommonMark never reads an
+intraword underscore as emphasis. `noteMarkdown` joins the front matter and adds
+one final newline. `onUpdate` and `adoptHydratedBaseline` both call it, so the
+clean baseline and the saved file have the same form.
+
+**Folder load.** `activateWorkspace` lists the folder, reads every note for
+search, and then sets the open note. Until it ends, the `folderLoads` count is
+above zero, and New Note and New Folder are disabled. The count also covers the
+`storage.openFolder()` call in `handleOpenFolder`, and it is a count because the
+startup load and Open Folder can overlap. If the user opens a note from the tree
+during the load, `activateWorkspace` keeps that note instead of its own choice.
+Each load takes a number from `folderLoadGenRef`. A load that a newer load
+replaced returns before it sets the file list or the open note.
+
+**Images.** `NoteImage` (`extensions/NoteImageExtension.ts`) is an inline atom
+node that stores `src` exactly as the markdown has it. Its `renderHTML` writes
+the link to `data-src`, so no HTML that Tiptap renders into the live page makes
+the webview fetch a relative path. The turndown `image` rule in `markdown.ts`
+reads `src` or `data-src` back into `![alt](src)`. Only the node view shows the
+image. It calls `imagePathCandidates` (`lib/noteLink.ts`) for the note's folder
+and then the workspace root, reads each path with `storage.readImage`, and sets
+a `blob:` URL. `readImage` goes to the Tauri `read_image` command (raw bytes in
+an `ipc::Response`) or to `GET /api/fs/image`. Both call the shared jailed core
+(`read_workspace_image` and `readWorkspaceImage`), which also rejects a file
+whose extension is not an image extension. The storage contract covers it.
+
+**Live workspace refresh.** The backend watches the workspace root with OS file
+events and sends at most one signal per 300 ms window. The client does not apply single
+events. It calls `listFiles` again, reads only the new notes, and drops the
+gone ones from the search cache. A full re-list keeps add, delete, and rename
+correct, and it uses the jail and dot-directory rules that `collectFiles`
+already has.
+
+| Runtime | Watcher | Signal |
+|---|---|---|
+| Tauri | `watch_workspace` in `src-tauri/src/lib.rs` (`notify-debouncer-mini`, FSEvents on macOS). `set_workspace` replaces the watch held in `WorkspaceWatch`. | `motion://fs-changed` event |
+| Browser | `workspaceEvents` in `src/server.ts`: one shared recursive `fs.watch` for the server's life, fanned out to all streams by `createChangeHub` (`src/lib/changeHub.ts`) | `GET /api/fs/events`, Server-Sent Events, `data: changed` |
+
+Both watchers filter with `is_watched_change` and `isWatchedChange`, which skip
+events outside the root, inside a dot folder, and on a dot-named entry that is
+not a markdown file. A dot-named note such as `.draft.md` counts, because
+`collectFiles` lists it. On Linux, inotify also reports the dot folder itself,
+so the rule must skip `.hidden` as well as `.hidden/x.md`. The storage contract pins
+that rule. `StorageProvider.watch` subscribes, and the effect in `App.tsx` runs
+the re-list. A refresh that a folder load or a newer refresh overtakes drops
+its result. The dev server calls `server.timeout(req, 0)` so that Bun does not
+close a quiet stream after 10 seconds. The hub throttles rather than debounces,
+because a debounce that restarts on each event never fires while a file changes
+nonstop. A watch per stream leaked: Bun 1.3.6 does not release a closed watch
+handle on macOS. `HttpStorage.watch` also refreshes on each `EventSource` open,
+for changes made while the dev server was down. The stream starts with the
+comment `: open`, because Bun holds the headers until the first bytes and the
+browser fires `open` only when they arrive.
 
 **How to read it.** `rawMarkdown` is kept current continuously by `onUpdate`, not
 computed at save time — deliberately, so switching to Markdown view never shows
@@ -734,6 +832,7 @@ purely to emit the fixture's wire names.
 | lists markdown recursively, sorted, skipping dotdirs and other extensions | 134–141 | Listing shape |
 | lists data files by extension, sorted | 142–149 | Dataset picker |
 | listing returns absolute paths | 150–155 | Web used to return bare filenames while Tauri returned absolute paths |
+| watches a note change, ignores dot folders and paths outside the root | 221–280 | The live sidebar refresh lists `.git` churn, or reacts to a sibling folder |
 
 ### 6.1.4 The fixture harnesses
 
@@ -1942,7 +2041,7 @@ classDiagram
 - **Lifecycle.** Desktop: set by `set_workspace` from the native dialog, held in
   `WorkspaceState` (`src-tauri/src/lib.rs`, lines 90–92, 109–123). Browser: fixed
   for the process lifetime from `MOTION_WORKSPACE` (`src/server.ts`, lines 34–37).
-- **Operations.** List markdown, list data files, read, write.
+- **Operations.** List markdown, list data files, read, write, rename.
 - **Security.** This *is* the security model.
 
 ### Note
@@ -1953,8 +2052,10 @@ classDiagram
 - **Fields.** Path and UTF-8 content. Nothing else is persisted.
 - **Validation.** Only the jail; the content is arbitrary Markdown.
 - **Lifecycle.** Created by `handleNewNote` with the name
-  `untitled-<ISO timestamp>.md` (`src/App.tsx`, lines 53–55); updated by save;
-  **never deleted or renamed by Motion** — there is no delete or rename feature.
+  `untitled-<ISO timestamp>.md` (`src/App.tsx`); updated by save; **renamed
+  from the tree** (inline field after New Note, right-click → Rename, F2, or a
+  second click on the selected file — `renameWorkspaceFile` / `rename_file`,
+  no overwrite). Motion never deletes a note.
 - **Events produced.** None. There is no event system.
 
 ### DataFile
@@ -2282,6 +2383,7 @@ components are covered in §11 and §8.
 | `listFiles` | `(path: string) => Promise<string[]>` | Markdown files, recursive, sorted, absolute | A workspace exists | Absolute paths | Backend errors |
 | `readFile` | `(path: string) => Promise<string>` | File content | Path inside the workspace | UTF-8 content | `denied`, `not-found` |
 | `writeFile` | `(path: string, content: string) => Promise<void>` | Write content, creating parents | Path inside the workspace | — | `denied` |
+| `renameFile` | `(from: string, to: string) => Promise<string>` | Rename a file inside the workspace | Both paths inside the workspace; dest must not exist | Resolved dest | `denied`, `not-found`, `exists` |
 | `listDataFiles` | `() => Promise<string[]>` | CSV/JSON/JSONL for the Dataset picker | A workspace exists | Absolute paths | Backend errors |
 
 **Idempotency.** All five are idempotent. **Authorization.** None beyond the jail.
@@ -2298,6 +2400,7 @@ components are covered in §11 and §8.
 - `listFiles(path)` → `invoke("list_markdown_files", { path })`.
 - `readFile(path)` → `invoke("read_file", { path })`.
 - `writeFile(path, content)` → `invoke("write_file", { path, content })`.
+- `renameFile(from, to)` → `invoke("rename_file", { from, to })`.
 - `listDataFiles()` → `invoke("list_data_files")` — no arguments; the root is
   server-side state.
 
@@ -2315,6 +2418,7 @@ webview (§28.6).
 | `listFiles(_path)` (82–86) | `GET /api/fs/list` | Argument ignored by design (§6.3) |
 | `readFile(path)` (88–93) | `GET /api/fs/read?path=<encoded>` | Returns `content` |
 | `writeFile(path, content)` (95–102) | `POST /api/fs/write` with a JSON body | Throws on non-OK |
+| `renameFile(from, to)` | `POST /api/fs/rename` | Returns `path`; 409 on collision |
 | `listDataFiles()` (104–108) | `GET /api/fs/data-files` | Array of absolute paths |
 
 **Error surfacing.** Every non-OK response goes through `failed()` (46–55), which
@@ -2597,7 +2701,8 @@ flowchart LR
     C --> B
     C --> D["Listed on the next openFolder"]
     D --> B
-    C -.->|"Motion never does this"| E["deleted / renamed / archived"]
+    C -->|"Rename from the tree"| R["renamed in the same folder"]
+    C -.->|"Motion never does this"| E["deleted / archived"]
 ```
 
 ### Concurrent updates and duplicate prevention
@@ -3454,7 +3559,8 @@ diagnosis, which is the part that transfers.
 | Packaged desktop app shows nothing | `dist/` has no `index.html` | §27.3 | Use `bun tauri dev` |
 
 **Data repair.** There is nothing to repair — the files are plain Markdown on the
-user's disk, and Motion never deletes or renames. **Queue replay, cache flush,
+user's disk, and Motion never deletes. Rename is a same-workspace `rename(2)`
+with no overwrite. **Queue replay, cache flush,
 model fallback:** not applicable; none of those mechanisms exist.
 
 **On-call and escalation:** none. Single-maintainer project.
